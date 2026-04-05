@@ -8,6 +8,7 @@ import Signup from './pages/Signup'
 import Profile from './pages/Profile'
 import NewProject from './pages/newproject'
 import Results from './pages/Results'
+import Dashboard from './pages/Dashboard'
 import './styles/global.css'
 
 function App() {
@@ -29,13 +30,7 @@ function App() {
             <ProtectedRoute><Results /></ProtectedRoute>
           } />
           <Route path="/dashboard" element={
-            <ProtectedRoute>
-              <div className="page-wrapper">
-                <div className="container">
-                  <h1 style={{ color: 'var(--color-text)' }}>Dashboard — coming next step</h1>
-                </div>
-              </div>
-            </ProtectedRoute>
+            <ProtectedRoute><Dashboard /></ProtectedRoute>
           } />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
