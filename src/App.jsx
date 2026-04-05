@@ -6,6 +6,8 @@ import Home from './pages/Home'
 import Login from './pages/Login'
 import Signup from './pages/Signup'
 import Profile from './pages/Profile'
+import NewProject from './pages/newproject'
+import Results from './pages/Results'
 import './styles/global.css'
 
 function App() {
@@ -17,10 +19,22 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<Signup />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
           <Route path="/profile" element={
+            <ProtectedRoute><Profile /></ProtectedRoute>
+          } />
+          <Route path="/new" element={
+            <ProtectedRoute><NewProject /></ProtectedRoute>
+          } />
+          <Route path="/results" element={
+            <ProtectedRoute><Results /></ProtectedRoute>
+          } />
+          <Route path="/dashboard" element={
             <ProtectedRoute>
-              <Profile />
+              <div className="page-wrapper">
+                <div className="container">
+                  <h1 style={{ color: 'var(--color-text)' }}>Dashboard — coming next step</h1>
+                </div>
+              </div>
             </ProtectedRoute>
           } />
           <Route path="*" element={<Navigate to="/" replace />} />
