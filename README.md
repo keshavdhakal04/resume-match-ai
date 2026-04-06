@@ -31,6 +31,7 @@ A production-ready AI-powered SaaS web app that tailors resumes and generates co
 | Styling | CSS3 Custom Properties |
 | Deployment | Vercel |
 
+```plaintext
 src/
 ├── components/
 │   ├── Navbar.jsx
@@ -51,7 +52,8 @@ src/
 │   ├── supabase.js
 │   ├── ai.js
 │   └── profile.js
-└── styles/
+└── styles
+```
 
 ## Database Schema
 
