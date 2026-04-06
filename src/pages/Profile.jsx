@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useAuth } from '../hooks/useAuth'
 import { getProfile, saveProfile } from '../services/profile'
+import { useToast } from '../components/Toast'
 import '../styles/Profile.css'
 
 const templates = [
@@ -32,6 +33,7 @@ export default function Profile() {
   const [saving, setSaving] = useState(false)
   const [success, setSuccess] = useState(false)
   const [error, setError] = useState('')
+  const { addToast } = useToast()
 
   useEffect(() => {
     async function loadProfile() {
@@ -61,11 +63,11 @@ export default function Profile() {
     })
 
     if (error) {
-      setError(error.message)
-    } else {
-      setSuccess(true)
-      setTimeout(() => setSuccess(false), 3000)
-    }
+  setError(error.message)
+  addToast(error.message, 'error')
+} else {
+  addToast('Profile saved successfully!', 'success')
+}
 
     setSaving(false)
   }

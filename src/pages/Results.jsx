@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
 import { generateResumeMatch } from '../services/ai'
 import { supabase } from '../services/supabase'
+import { useToast } from '../components/Toast'
 import '../styles/Results.css'
 
 function ScoreBar({ label, value }) {
@@ -36,12 +37,21 @@ export default function Results() {
   const [saved, setSaved] = useState(false)
   const [error, setError] = useState('')
   const [activeTab, setActiveTab] = useState('resume')
+  const { addToast } = useToast()
 
   if (!result) {
     return (
       <div className="page-wrapper">
         <div className="container">
-          <div className="card" style={{ maxWidth: 480, margin: '4rem auto', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
+          <div className="card" style={{
+            maxWidth: 480,
+            margin: '4rem auto',
+            textAlign: 'center',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            gap: '1rem'
+          }}>
             <span style={{ fontSize: '2.5rem' }}>⚠️</span>
             <h2 style={{ fontSize: '1.4rem', fontWeight: 700 }}>No results found</h2>
             <p className="text-muted">Please generate from the New Project page.</p>
@@ -91,8 +101,10 @@ export default function Results() {
 
     if (error) {
       setError(error.message)
+      addToast(error.message, 'error')
     } else {
       setSaved(true)
+      addToast('Project saved to dashboard!', 'success')
     }
   }
 
@@ -116,7 +128,9 @@ export default function Results() {
                 onClick={handleSave}
                 disabled={saving}
               >
-                {saving ? <><span className="spinner"></span> Saving...</> : '💾 Save to Dashboard'}
+                {saving
+                  ? <><span className="spinner"></span> Saving...</>
+                  : '💾 Save to Dashboard'}
               </button>
             )}
             <button className="btn btn-outline" onClick={() => navigate('/new')}>
@@ -125,9 +139,15 @@ export default function Results() {
           </div>
         </div>
 
-        {error && <div className="auth-error" style={{ marginBottom: '1rem' }}>{error}</div>}
+        {error && (
+          <div className="auth-error" style={{ marginBottom: '1rem' }}>
+            {error}
+          </div>
+        )}
 
         <div className="results-grid">
+
+          {/* ── LEFT: Resume + Cover Letter ── */}
           <div className="results-main">
             <div className="results-tabs">
               <button
@@ -152,7 +172,9 @@ export default function Results() {
                 </div>
               ) : (
                 <pre className="result-text">
-                  {activeTab === 'resume' ? current.tailored_resume : current.cover_letter}
+                  {activeTab === 'resume'
+                    ? current.tailored_resume
+                    : current.cover_letter}
                 </pre>
               )}
             </div>
@@ -176,7 +198,10 @@ export default function Results() {
             </div>
           </div>
 
+          {/* ── RIGHT: Score + Export ── */}
           <div className="results-sidebar">
+
+            {/* Score Card */}
             <div className="card score-card">
               <h2 className="section-title">Match Score</h2>
 
@@ -202,21 +227,31 @@ export default function Results() {
               </div>
             </div>
 
-            <div className="card copy-card">
-              <h2 className="section-title">Copy</h2>
-              <button
-                className="btn btn-outline btn-full"
-                onClick={() => navigator.clipboard.writeText(current.tailored_resume)}
-              >
-                📋 Copy Resume
-              </button>
-              <button
-                className="btn btn-outline btn-full"
-                onClick={() => navigator.clipboard.writeText(current.cover_letter)}
-              >
-                📋 Copy Cover Letter
-              </button>
-            </div>
+            {/* Export Card */}
+<div className="card copy-card">
+  <h2 className="section-title">Copy</h2>
+
+  <button
+    className="btn btn-outline btn-full"
+    onClick={() => {
+      navigator.clipboard.writeText(current.tailored_resume)
+      addToast('Resume copied!', 'success')
+    }}
+  >
+    📋 Copy Resume
+  </button>
+
+  <button
+    className="btn btn-outline btn-full"
+    onClick={() => {
+      navigator.clipboard.writeText(current.cover_letter)
+      addToast('Cover letter copied!', 'success')
+    }}
+  >
+    📋 Copy Cover Letter
+  </button>
+</div>
+
           </div>
         </div>
       </div>

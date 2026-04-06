@@ -70,31 +70,42 @@
   pointer-events: none;
 }
 
-/* Sections shared */
-.section-header {
-  text-align: center;
-  margin-bottom: 3rem;
+/* Stats */
+.stats-bar {
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface);
+  padding: 2rem 0;
 }
 
-.section-title {
-  font-size: clamp(1.6rem, 3vw, 2.4rem);
-  font-weight: 700;
-  letter-spacing: -0.5px;
-  margin-bottom: 0.75rem;
+.stats-inner {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  flex-wrap: wrap;
 }
 
-.section-subtitle {
-  font-size: 1.05rem;
-  max-width: 500px;
-  margin: 0 auto;
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.stat-value {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.stat-label {
+  font-size: 0.875rem;
 }
 
 /* Features */
 .features {
-  padding: 4rem 0;
-  background: var(--color-surface);
-  border-top: 1px solid var(--color-border);
-  border-bottom: 1px solid var(--color-border);
+  padding: 5rem 0;
+  background: var(--color-bg);
 }
 
 .features-grid {
@@ -129,9 +140,31 @@
   line-height: 1.6;
 }
 
+/* Section shared */
+.section-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.section-title {
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  margin-bottom: 0.75rem;
+}
+
+.section-subtitle {
+  font-size: 1.05rem;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
 /* How it works */
 .how-it-works {
-  padding: 4rem 0;
+  padding: 5rem 0;
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .steps-grid {
@@ -146,7 +179,7 @@
   gap: 0.75rem;
   padding: 1.5rem;
   border-left: 3px solid var(--color-primary);
-  background: var(--color-surface);
+  background: var(--color-surface-2);
   border-radius: 0 var(--radius) var(--radius) 0;
 }
 
@@ -170,10 +203,8 @@
 
 /* CTA Banner */
 .cta-banner {
-  padding: 4rem 0;
-  background: linear-gradient(135deg, rgba(108,99,255,0.12), rgba(0,212,170,0.06));
-  border-top: 1px solid var(--color-border);
-  border-bottom: 1px solid var(--color-border);
+  padding: 5rem 0;
+  background: linear-gradient(135deg, rgba(108,99,255,0.1), rgba(0,212,170,0.05));
   text-align: center;
 }
 
@@ -196,6 +227,7 @@
 /* Footer */
 .footer {
   padding: 2rem 0;
+  border-top: 1px solid var(--color-border);
 }
 
 .footer-inner {
@@ -223,6 +255,10 @@
 
   .hero-cta .btn {
     justify-content: center;
+  }
+
+  .stats-inner {
+    gap: 1.5rem;
   }
 
   .footer-inner {

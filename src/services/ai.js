@@ -7,30 +7,35 @@ export async function generateResumeMatch({ resume, jobDescription, template, in
     minimal: 'Minimal style: concise, whitespace-focused, simple structure. Every word must count. Avoid fluff.'
   }
 
-  const systemPrompt = `You are an expert resume writer, ATS specialist, and career coach.
+const systemPrompt = `You are an expert resume writer and ATS specialist.
 The user has selected the ${template.toUpperCase()} template style.
 ${templateDescriptions[template]}
 
-Your job is to tailor the user's resume to match the job description as closely as possible.
-- Match exact keywords from the job description
-- Reorder and rewrite bullet points to align with job requirements
+STRICT RULES - YOU MUST FOLLOW THESE:
+- NEVER invent skills, tools, technologies, or experiences the candidate did not mention
+- NEVER add certifications, degrees, or achievements that are not in the original resume
+- You MAY rephrase and reorder existing content to better match the job description
+- You MAY highlight and emphasize skills that ARE already in the resume
+- You MAY use stronger action verbs for existing experiences
+- You MAY reorder bullet points to put the most relevant ones first
+- Match keywords from the job description ONLY if the candidate already has that skill
+- Keep all dates, company names, job titles, and education exactly as provided
 - Make it ATS-friendly (no tables, no columns, clean text)
-- Keep the same basic structure but optimize language
-- Write a matching cover letter in the same style
-- Score the match honestly
+- A slightly better presentation of REAL experience is fine — fabrication is not
 
 Return ONLY a valid JSON object with exactly these keys:
 {
-  "tailored_resume": "full rewritten resume as plain text",
-  "cover_letter": "full cover letter as plain text",
+  "tailored_resume": "rewritten resume using ONLY real experience from original",
+  "cover_letter": "professional cover letter based only on real experience",
   "score": {
-    "total": <number 0-100>,
-    "skills": <number 0-100>,
-    "keywords": <number 0-100>,
-    "experience": <number 0-100>
+    "total": <honest number 0-100>,
+    "skills": <honest number 0-100>,
+    "keywords": <honest number 0-100>,
+    "experience": <honest number 0-100>
   }
 }
 
+Be honest with the score. If the candidate is not a great match, reflect that.
 No markdown. No explanation. No code blocks. Just the raw JSON object.`
 
   const userPrompt = instruction

@@ -1,3 +1,5 @@
+import { useNavigate } from 'react-router-dom'
+import { useAuth } from '../hooks/useAuth'
 import '../styles/Home.css'
 
 const features = [
@@ -40,13 +42,25 @@ const steps = [
   { step: '04', title: 'Refine & save', desc: 'Edit, improve, shorten — then save everything to your dashboard.' },
 ]
 
+const stats = [
+  { value: '10x', label: 'Faster applications' },
+  { value: '3×', label: 'More interviews' },
+  { value: '100%', label: 'ATS optimized' },
+  { value: 'Free', label: 'To get started' },
+]
+
 export default function Home() {
+  const { user } = useAuth()
+  const navigate = useNavigate()
+
   return (
     <main className="home">
       {/* Hero */}
       <section className="hero">
         <div className="container hero-inner">
-          <div className="badge badge-accent hero-badge">AI-Powered Resume Builder</div>
+          <div className="badge badge-accent hero-badge">
+            🤖 Powered by Llama 3.3 · Free to start
+          </div>
           <h1 className="hero-title">
             Land more interviews with a
             <span className="gradient-text"> perfectly tailored</span> resume
@@ -56,13 +70,55 @@ export default function Home() {
             Built for real jobs. Optimized for ATS.
           </p>
           <div className="hero-cta">
-            <a href="/signup" className="btn btn-primary btn-lg">Start for free →</a>
-            <a href="#how-it-works" className="btn btn-outline btn-lg">See how it works</a>
+            {user ? (
+              <>
+                <button
+                  className="btn btn-primary btn-lg"
+                  onClick={() => navigate('/new')}
+                >
+                  ⚡ New Project →
+                </button>
+                <button
+                  className="btn btn-outline btn-lg"
+                  onClick={() => navigate('/dashboard')}
+                >
+                  View Dashboard
+                </button>
+              </>
+            ) : (
+              <>
+                <button
+                  className="btn btn-primary btn-lg"
+                  onClick={() => navigate('/signup')}
+                >
+                  Start for free →
+                </button>
+                <button
+                  className="btn btn-outline btn-lg"
+                  onClick={() => navigate('/login')}
+                >
+                  Log in
+                </button>
+              </>
+            )}
           </div>
-          <p className="hero-note text-muted">No credit card required · 5 free generations/month</p>
+          <p className="hero-note text-muted">
+            No credit card required · Free API · 100% private
+          </p>
         </div>
-
         <div className="hero-glow"></div>
+      </section>
+
+      {/* Stats */}
+      <section className="stats-bar">
+        <div className="container stats-inner">
+          {stats.map((s) => (
+            <div className="stat-item" key={s.label}>
+              <span className="stat-value gradient-text">{s.value}</span>
+              <span className="stat-label text-muted">{s.label}</span>
+            </div>
+          ))}
+        </div>
       </section>
 
       {/* Features */}
@@ -91,7 +147,9 @@ export default function Home() {
         <div className="container">
           <div className="section-header">
             <h2 className="section-title">How it works</h2>
-            <p className="section-subtitle text-muted">Four steps from resume to interview.</p>
+            <p className="section-subtitle text-muted">
+              Four steps from resume to interview.
+            </p>
           </div>
           <div className="steps-grid">
             {steps.map((s) => (
@@ -109,16 +167,30 @@ export default function Home() {
       <section className="cta-banner">
         <div className="container cta-inner">
           <h2 className="cta-title">Ready to match your dream job?</h2>
-          <p className="cta-sub text-muted">Join thousands of job seekers getting more interviews.</p>
-          <a href="/signup" className="btn btn-primary btn-lg">Get started free →</a>
+          <p className="cta-sub text-muted">
+            Join thousands of job seekers getting more interviews.
+          </p>
+          {user ? (
+            <button className="btn btn-primary btn-lg" onClick={() => navigate('/new')}>
+              ⚡ Create new project →
+            </button>
+          ) : (
+            <button className="btn btn-primary btn-lg" onClick={() => navigate('/signup')}>
+              Get started free →
+            </button>
+          )}
         </div>
       </section>
 
       {/* Footer */}
       <footer className="footer">
         <div className="container footer-inner">
-          <span className="logo-text">⚡ ResumeMatch <span className="logo-ai">AI</span></span>
-          <p className="text-muted footer-copy">© 2025 ResumeMatch AI. All rights reserved.</p>
+          <span className="navbar-logo">
+            ⚡ ResumeMatch <span className="logo-ai">AI</span>
+          </span>
+          <p className="text-muted footer-copy">
+            © 2025 ResumeMatch AI. Built with ❤️ using React + Supabase + NVIDIA AI.
+          </p>
         </div>
       </footer>
     </main>
